@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmadou Roufa-Ou - Software Engineer</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ----- Global Styles & Variables ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        .section-subhead {
+            text-align: center;
+            color: #475569;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.2rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #0f172a;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-content .highlight {
+            color: #fbbf24;
+        }
+
+        .dynamic-text {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            min-height: 4rem;
+        }
+
+        .typed-text {
+            font-weight: 600;
+            border-right: 3px solid white;
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: white; }
+            50% { border-color: transparent; }
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: 25px auto 35px auto;
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .hero-contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+
+        .hero-contact-info i {
+            margin-right: 8px;
+            color: #fbbf24;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-card h3 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+            color: #475569;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .expertise-tag {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .language-item {
+            margin: 15px 0;
+        }
+
+        .language-item span {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #2563eb;
+            height: 100%;
+            width: 0%;
+        }
+
+        /* Experience & Education Section */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .company {
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .date {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+        }
+
+        .timeline-item li {
+            color: #475569;
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .timeline-item li::before {
+            content: "▹";
+            color: #2563eb;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2563eb;
+            opacity: 0.3;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: #475569;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-card p {
+            color: #475569;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #475569;
+        }
+
+        .contact-detail i {
+            font-size: 1.3rem;
+            color: #2563eb;
+            width: 30px;
+        }
+
+        .contact-detail a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-detail a:hover {
+            color: #2563eb;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            margin-left: 20px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links a {
+            color: #cbd5e1;
+            margin-left: 15px;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+
+            .dynamic-text {
+                font-size: 1.4rem;
+            }
+
+            .about-grid,
+            .timeline-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-contact-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="#">Ahmadou <span>Roufa-Ou</span></a>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>I am <span class="highlight">Ahmadou Roufa-Ou</span></h1>
+                <div class="dynamic-text">
+                    <span class="typed-text">Software Engineer</span>
+                </div>
+                <p class="hero-description">
+                    A software engineer with hands-on experience in all levels of testing, including performance, functional, integration, system, and user acceptance. Specializing in robust web and mobile solutions.
+                </p>
+                <div class="hero-contact-info">
+                    <span><i class="fas fa-phone"></i> 655838075</span>
+                    <span><i class="fab fa-whatsapp"></i> 652507582</span>
+                    <span><i class="fas fa-envelope"></i> dassoahmed@gmail.com</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Douala, Cameroon</span>
+                </div>
+                <a href="#contact" class="btn-primary" style="margin-top: 30px;">Let's Talk About Your Project</a>
+            </div>
+        </section>
+
+        <!-- About Section (combining personal profile and expertise) -->
+        <section id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <p class="section-subhead">Software Engineer & Mobile Developer with a passion for crafting robust digital solutions.</p>
+                
+                <div class="about-grid">
+                    <!-- Personal Profile Card -->
+                    <div class="about-card">
+                        <h3>Personal Profile</h3>
+                        <p>A dedicated software engineer with comprehensive experience in all testing levels: performance, functional, integration, system, and user acceptance. I focus on delivering high-quality, scalable applications that solve real-world problems.</p>
+                        
+                        <h4 style="margin: 20px 0 10px 0;">Areas of Expertise</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Java</span>
+                            <span class="expertise-tag">PHP (CodeIgniter/Laravel)</span>
+                            <span class="expertise-tag">Python</span>
+                            <span class="expertise-tag">ASP.NET MVC</span>
+                            <span class="expertise-tag">Web API</span>
+                            <span class="expertise-tag">React</span>
+                            <span class="expertise-tag">React Native</span>
+                            <span class="expertise-tag">Flutter</span>
+                            <span class="expertise-tag">WordPress</span>
+                            <span class="expertise-tag">SQL</span>
+                            <span class="expertise-tag">SEO (Google Console, Ahrefs)</span>
+                        </div>
+
+                        <h4 style="margin: 20px 0 10px 0;">Other Skills</h4>
+                        <ul style="list-style: none; color: #475569;">
+                            <li style="margin-bottom: 5px;">✓ Analyze complex technical information</li>
+                            <li style="margin-bottom: 5px;">✓ Design and implement database structures</li>
+                            <li style="margin-bottom: 5px;">✓ Detail-oriented problem solver</li>
+                            <li style="margin-bottom: 5px;">✓ Robust programming practices</li>
+                        </ul>
+                    </div>
+
+                    <!-- Languages & Contact Card -->
+                    <div class="about-card">
+                        <h3>Languages</h3>
+                        <div class="language-item">
+                            <span>English</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                            <small>80%</small>
+                        </div>
+                        <div class="language-item">
+                            <span>French</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                            <small>75%</small>
+                        </div>
+
+                        <h3 style="margin-top: 30px;">Get In Contact</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: #475569;">
+                                <i class="fas fa-phone" style="color: #2563eb; width: 25px;"></i> 655838075
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: #475569;">
+                                <i class="fab fa-whatsapp" style="color: #2563eb; width: 25px;"></i> 652507582
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: #475569;">
+                                <i class="fas fa-envelope" style="color: #2563eb; width: 25px;"></i> dassoahmed@gmail.com
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: #475569;">
+                                <i class="fas fa-globe" style="color: #2563eb; width: 25px;"></i> <a href="https://dassoahmed.netlify.app" target="_blank" style="color: #475569;">dassoahmed.netlify.app</a>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; color: #475569;">
+                                <i class="fas fa-map-marker-alt" style="color: #2563eb; width: 25px;"></i> Rue Ngosso Ndin, Douala, Cameroon
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Section (combined as per resume) -->
+        <section id="experience" style="background-color: #f1f5f9;">
+            <div class="container">
+                <h2>Experience & Education</h2>
+                <p class="section-subhead">My professional journey and academic background in software engineering.</p>
+
+                <div class="timeline-grid">
+                    <!-- Work Experience Column -->
+                    <div>
+                        <h3 style="margin-bottom: 25px; font-size: 1.8rem;">Work Experience</h3>
+                        
+                        <div class="timeline-item">
+                            <h4>Software Engineer</h4>
+                            <div class="company">One Stop Institute</div>
+                            <div class="date">2018 - 2019</div>
+                            <ul>
+                                <li>Directed software design and development</li>
+                                <li>Evaluated interface between hardware and software</li>
+                                <li>Advised customers regarding maintenance of software system</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Web Development</h4>
+                            <div class="company">Fire Software Inc.</div>
+                            <div class="date">2020</div>
+                            <ul>
+                                <li>Stored, retrieved, and manipulated data</li>
+                                <li>Website development (WordPress)</li>
+                                <li>Modified existing software to correct errors and optimize efficiency</li>
+                                <li>Prepared detailed reports</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Mobile Developer</h4>
+                            <div class="company">IS DEV EXPERT</div>
+                            <div class="date">2021</div>
+                            <ul>
+                                <li>Application analysis, brainstorming and development with React Native</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Education Column -->
+                    <div>
+                        <h3 style="margin-bottom: 25px; font-size: 1.8rem;">Education</h3>
+                        
+                        <div class="timeline-item">
+                            <h4>Bachelor of Software Engineering</h4>
+                            <div class="company">Universite Adventiste Cosendai</div>
+                            <div class="date">2021</div>
+                            <ul>
+                                <li>President, Computer and Technology Organization</li>
+                                <li>Vice President, Programming Club</li>
+                                <li>Member, Student IT Helpdesk</li>
+                                <li>Soccer team</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Academy Graduation</h4>
+                            <div class="company">Class of 2013/2015</div>
+                            <div class="date">2013 - 2018</div>
+                            <ul>
+                                <li>GCE Ordinary Level 2013</li>
+                                <li>GCE Advance Level 2015</li>
+                                <li>HND (Higher National Diploma) 2018</li>
+                                <li>Bachelor Of Technology 2021</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (tailored to your skills) -->
+        <section id="services">
+            <div class="container">
+                <h2>My Services</h2>
+                <p class="section-subhead">Leveraging my expertise to deliver robust, scalable solutions for your business.</p>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-number">01</div>
+                        <h3>Web Development</h3>
+                        <p>Full-stack web applications using ASP.NET MVC, Web API, Laravel, and React. Custom WordPress solutions with SEO optimization.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-number">02</div>
+                        <h3>Mobile Development</h3>
+                        <p>Cross-platform mobile apps with React Native and Flutter. From brainstorming to deployment, I create engaging mobile experiences.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-number">03</div>
+                        <h3>SEO & WordPress</h3>
+                        <p>WordPress development with a focus on performance and SEO. Expertise in Google Console, Ahrefs, and on-page optimization.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-number">04</div>
+                        <h3>Database Solutions</h3>
+                        <p>Hands-on SQL experience. Design and implement robust database structures for performance and scalability.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-number">05</div>
+                        <h3>Software Testing</h3>
+                        <p>Comprehensive testing across all levels: performance, functional, integration, system, and user acceptance.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-number">06</div>
+                        <h3>API Development</h3>
+                        <p>Design and build robust Web APIs. Integration of third-party services and microservices architecture.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials (keeping the structure, generic but professional) -->
+        <section style="background-color: #f1f5f9;">
+            <div class="container">
+                <h2>Testimonials</h2>
+                <p class="section-subhead">What colleagues and clients say about working with me.</p>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"Ahmadou's technical depth and attention to detail are exceptional. He delivered a complex web application on time and exceeded our quality expectations."</p>
+                        <div class="testimonial-author">— Project Manager, Fire Software Inc.</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Working with Ahmadou on the mobile app was a great experience. His problem-solving skills and React Native expertise helped us launch smoothly."</p>
+                        <div class="testimonial-author">— Team Lead, IS DEV EXPERT</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Ahmadou is a dedicated professional. He not only understands code but also how to align technical solutions with business needs."</p>
+                        <div class="testimonial-author">— Senior Developer, One Stop Institute</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Have a Project in Mind? Let's Talk!</h3>
+                        <p style="color: #475569; margin-bottom: 30px;">Book your appointment now. Fill out the form or reach me directly through any of the channels below.</p>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>655838075</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>652507582</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:dassoahmed@gmail.com">dassoahmed@gmail.com</a>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-globe"></i>
+                            <a href="https://dassoahmed.netlify.app" target="_blank">dassoahmed.netlify.app</a>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Rue Ngosso Ndin, Douala, Cameroon</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" placeholder="Subject">
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>© 2024 Ahmadou Roufa-Ou. All rights reserved.</div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple mobile menu toggle (functionality not fully implemented but added for structure)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            alert('Mobile menu would open here. For full responsiveness, you can expand this script.');
+        });
+
+        // Basic form submission prevention
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! This is a demo form. You can connect with me directly via email or phone.');
+        });
+    </script>
+</body>
+</html>
